@@ -1,0 +1,6 @@
+# Local originals stay at the root on the computer; only the organized tree is in the repo.
+/*
+!/.gitignore
+!/CLAUDE.md
+!/courses/
+*.zip
