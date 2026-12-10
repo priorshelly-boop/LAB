@@ -4,7 +4,7 @@
 - `raw/lectures/Introduction to HLM.pdf`, שקפים 1–68. מספרי השקפים מצוינים בכל סעיף.
 - `raw/labs/lab1/LAB1 task.pdf` וקבצי התבנית ב-`raw/labs/lab1/pre-report-task/`, בחלק של מעבדה 1.
 
-**איך לקרוא:** מה שמסומן **[מקור]** כתוב במצגת או בקבצי הקורס. מה שמסומן **[השלמה]** הוא הסבר, הסקה או תרגיל שלי, ולא מופיע במקור. בסוף כל פרק יש תרגילים, והפתרונות נמצאים בסוף המסמך. התרגילים חוזרים על אותה תבנית בכוונה, כדי שהכתיבה תהפוך לאוטומטית.
+**איך לקרוא:** מה שמסומן **[מקור]** כתוב במצגת או בקבצי הקורס. מה שמסומן **[השלמה]** הוא הסבר, הסקה או תרגיל שלי, ולא מופיע במקור. אחרי הפרקים שעוסקים בקוד יש תרגילי כתיבת קוד קצרים. כל שאלה עומדת בשורה משלה, והפרטים שלה (שמות, רוחבים וערכים) מופיעים בבלוק שמתחתיה. התרגילים חוזרים על אותה תבנית בכוונה, כדי שהכתיבה תהפוך לאוטומטית. הפתרונות נמצאים בסוף המסמך.
 
 > חשוב לדעת: חלק מהקוד בשקפים (דוגמאות 36, 50–54, 63–64) מופיע במקור רק כקישור חיצוני, ולכן הקוד שלו לא נמצא כאן.
 
@@ -49,15 +49,6 @@
 
 **[השלמה]** **golden model** הוא מודל שסומכים עליו שהוא נכון. מריצים אותו ואת המודל שלך על אותם קלטים ומשווים את הפלט שורה אחר שורה. במעבדה 1 מקבלים שני golden models מוכנים, וזה בדיוק השימוש הזה.
 
-### תרגילים 1
-1.1. מה ההבדל בין HLM ל-HLS? כתבי משפט אחד לכל אחד.
-1.2. איזה מהמושגים (TLM / HLM / HLS / HIL) מתאר כל מצב?
-  א. כותבים מודל C של ALU ומשווים אליו את הפלט של מימוש ב-VHDL.
-  ב. כלי לוקח פונקציית C ומייצר ממנה Verilog.
-  ג. בקר מנוע אמיתי מחובר למחשב שמסמלץ את המנוע.
-  ד. מודל SystemC שבו מודולים מעבירים ביניהם "עסקאות" שלמות.
-1.3. למה golden model שימושי רק אם סומכים עליו יותר מאשר על המודל שבודקים?
-
 ---
 
 ## 2. מ-C לחומרה: מיפוי המבנים
@@ -75,13 +66,56 @@
 
 **[השלמה]** המשמעות המעשית: כל מודול חומרה הוא פונקציה, וכל פורט הוא ארגומנט. ארגומנטי קלט מסומנים `const` (קוראים מהם בלבד), וארגומנטי פלט הם מצביעים שהפונקציה כותבת אליהם.
 
-### תרגילים 2
-2.1. ב-C, לאיזה רכיב חומרה מתאים כל אחד מאלה: `int arr[256]`, `a + b`, `void adder(...)`, `if (sel)`?
-2.2. למה פורט פלט חייב להיות מצביע ולא ערך?
-2.3. כתבי חתימה (רק את השורה הראשונה והארגומנטים) למודול בשם `and2` עם שתי כניסות של ביט אחד `a_i`, `b_i` ויציאה אחת `y_o`.
-2.4. אותו דבר למודול `or2`.
-2.5. אותו דבר למודול `xor2`.
-2.6. אותו דבר למודול `adder8` עם כניסות 8 ביט `a_i`, `b_i` ויציאה 9 ביט `sum_o`.
+### תרגילי קוד 2: חתימות של מודולים
+בכל תרגיל כותבים רק את החתימה של הפונקציה, בלי הגוף. הפרטים של המודול מופיעים בבלוק שמתחת לשאלה.
+
+**2.1.** כתבי חתימה למודול AND של ביט אחד.
+
+```text
+name: and2    inputs: a_i, b_i (1 bit)    output: y_o (1 bit)
+```
+
+**2.2.** כתבי חתימה למודול OR של ביט אחד.
+
+```text
+name: or2     inputs: a_i, b_i (1 bit)    output: y_o (1 bit)
+```
+
+**2.3.** כתבי חתימה למודול XOR של ביט אחד.
+
+```text
+name: xor2    inputs: a_i, b_i (1 bit)    output: y_o (1 bit)
+```
+
+**2.4.** כתבי חתימה למודול NOT של ביט אחד.
+
+```text
+name: not1    input: a_i (1 bit)          output: y_o (1 bit)
+```
+
+**2.5.** כתבי חתימה למחבר של 8 ביט.
+
+```text
+name: adder8  inputs: a_i, b_i (8 bit)    output: sum_o (9 bit)
+```
+
+**2.6.** כתבי חתימה למחסר של 16 ביט.
+
+```text
+name: sub16   inputs: a_i, b_i (16 bit)   output: dif_o (17 bit)
+```
+
+**2.7.** כתבי חתימה ל-MUX של 2 כניסות.
+
+```text
+name: mux2    inputs: a_i, b_i (8 bit), s_i (1 bit)    output: y_o (8 bit)
+```
+
+**2.8.** כתבי חתימה ל-MUX של 4 כניסות.
+
+```text
+name: mux4    inputs: a_i, b_i, c_i, d_i (8 bit), s0_i, s1_i (1 bit)    output: y_o (8 bit)
+```
 
 ---
 
@@ -112,29 +146,6 @@
 - `!0b0101` הוא `0`, כי הביטוי כולו שונה מאפס.
 
 אותו דבר עם `&` מול `&&`: `0b0100 & 0b0010 = 0`, אבל `0b0100 && 0b0010 = 1`.
-
-### תרגילים 3 (חשבי ידנית ב-8 ביטים)
-| # | ביטוי | תשובה |
-|---|---|---|
-| 3.1 | `0xF0 & 0x3C` | ? |
-| 3.2 | `0xF0 \| 0x3C` | ? |
-| 3.3 | `0xF0 ^ 0x3C` | ? |
-| 3.4 | `~0xF0` (8 ביט) | ? |
-| 3.5 | `0x0F << 2` | ? |
-| 3.6 | `0xF0 >> 3` | ? |
-| 3.7 | `0xF0 && 0x0F` | ? |
-| 3.8 | `0xF0 & 0x0F` | ? |
-| 3.9 | `!0x00` | ? |
-| 3.10 | `~0x00` (8 ביט) | ? |
-| 3.11 | `(0x05 > 0x03) + (0x02 == 0x02)` | ? |
-| 3.12 | `0xAA ^ 0xFF` | ? |
-| 3.13 | `0xAA ^ 0x00` | ? |
-| 3.14 | `0x81 >> 7` | ? |
-| 3.15 | `(0x81 >> 7) & 1` | ? |
-
-3.16. מה התוצאה של `x ^ x` לכל x? ומה של `x ^ 0`? ושל `x ^ 0xFF` (8 ביט)?
-3.17. כתבי ביטוי שמחזיר את ביט מספר 5 של `x` (כ-0 או 1).
-3.18. אותו דבר לביט 0, לביט 7 ולביט `k`.
 
 ---
 
@@ -189,15 +200,62 @@ z.sig = 0x1FE;   // z.sig == 0xFE, ביט 8 נזרק
 
 ככה משנים את רוחב כל המערכת במקום אחד.
 
-### תרגילים 4
-4.1. הצהירי על אות `a` ברוחב 1, אות `b` ברוחב 4, אות `c` ברוחב 16 ואות `d` ברוחב 32.
-4.2. הציבי: `a=1`, `b=0b1001`, `c=0xBEEF`, `d=0x12345678`.
-4.3. מה יהיה הערך של `b.sig` אחרי `b.sig = 0x1F;`? ואחרי `b.sig = 0x30;`?
-4.4. מה יהיה הערך של `c.sig` אחרי `c.sig = 0x1BEEF;`?
-4.5. מה ערכו של `a.sig` אחרי `a.sig = 2;`? ואחרי `a.sig = 3;`?
-4.6. למה `prev` לא נדרש במעגל צירופי?
-4.7. כתבי שורת `#define` שמגדירה `MY_TYPE` כ-`logic12`, ושורה שמגדירה `MY_MASK` כמסכה של 12 ביטים.
-4.8. אותו דבר ל-8 ביטים, ל-16 ביטים ול-24 ביטים.
+### תרגילי קוד 4: הצהרה והשמה
+בכל תרגיל מצהירים על אות אחד ומציבים בו ערך. רק הרוחב והערך משתנים.
+
+**4.1.** הצהירי על אות והציבי בו ערך.
+
+```text
+name: a    width: 1     value: 1
+```
+
+**4.2.** הצהירי על אות והציבי בו ערך.
+
+```text
+name: b    width: 4     value: 0b1010
+```
+
+**4.3.** הצהירי על אות והציבי בו ערך.
+
+```text
+name: c    width: 5     value: 0b10110
+```
+
+**4.4.** הצהירי על אות והציבי בו ערך.
+
+```text
+name: d    width: 8     value: 0x3C
+```
+
+**4.5.** הצהירי על אות והציבי בו ערך.
+
+```text
+name: e    width: 16    value: 0xBEEF
+```
+
+**4.6.** הצהירי על אות והציבי בו ערך.
+
+```text
+name: f    width: 32    value: 0x12345678
+```
+
+**4.7.** כתבי שלוש הגדרות: טיפוס, רוחב ומסכה.
+
+```text
+MY_TYPE, MY_WIDTH, MY_MASK    width: 8
+```
+
+**4.8.** אותו דבר לרוחב אחר.
+
+```text
+MY_TYPE, MY_WIDTH, MY_MASK    width: 16
+```
+
+**4.9.** אותו דבר לרוחב אחר.
+
+```text
+MY_TYPE, MY_WIDTH, MY_MASK    width: 32
+```
 
 ---
 
@@ -234,31 +292,141 @@ z.sig = (p.sig >> 4) & 0xFF;                  // z(7:0)=p(11:4) -> z = 0xA8
 | לקרוא שדה `[h:l]` | `(v >> l) & ((1 << (h-l+1)) - 1)` |
 | לכתוב שדה `[h:l] = f` | `v = (v & ~(MASK << l)) | ((f & MASK) << l);` |
 
-### תרגילים 5 (חזרתיים: אותה תבנית, ערכים שונים)
-התחילי מ-`v.sig = 0b10110010` (8 ביט). כל סעיף מתחיל מחדש מהערך הזה.
+### תרגילי קוד 5: שינוי וקריאה של ביטים
+בכל התרגילים יש אות של 8 ביט:
 
-| # | פעולה | שורת קוד | ערך חדש |
-|---|---|---|---|
-| 5.1 | להדליק ביט 0 | ? | ? |
-| 5.2 | להדליק ביט 2 | ? | ? |
-| 5.3 | להדליק ביט 6 | ? | ? |
-| 5.4 | לכבות ביט 1 | ? | ? |
-| 5.5 | לכבות ביט 4 | ? | ? |
-| 5.6 | לכבות ביט 7 | ? | ? |
-| 5.7 | להפוך ביט 0 | ? | ? |
-| 5.8 | להפוך ביט 5 | ? | ? |
-| 5.9 | להפוך את ביטים 7:4 | ? | ? |
-| 5.10 | לקרוא את ביט 7 | ? | ? |
-| 5.11 | לקרוא את ביט 3 | ? | ? |
-| 5.12 | לקרוא את השדה `[7:4]` | ? | ? |
-| 5.13 | לקרוא את השדה `[3:1]` | ? | ? |
-| 5.14 | לכתוב `[3:0] = 0b0101` | ? | ? |
-| 5.15 | לכתוב `[6:4] = 0b000` | ? | ? |
-| 5.16 | לכתוב `[7:6] = 0b01` | ? | ? |
+```c
+logic8 v;
+```
 
-5.17. עם `p.sig = 0x12345678` (32 ביט): כתבי `p(15:8) = 0xAB`. מה הערך החדש?
-5.18. עם אותו `p`: חלצי את `p(23:16)` לאות `logic8 q`. מה ערכו?
-5.19. עם אותו `p`: החליפי בין הבייט התחתון לבייט העליון. כתבי את הקוד בשורה אחת או שתיים.
+כותבים שורת קוד אחת לכל תרגיל.
+
+**5.1.** הדליקי ביט אחד.
+
+```text
+bit: 0
+```
+
+**5.2.** הדליקי ביט אחד.
+
+```text
+bit: 2
+```
+
+**5.3.** הדליקי ביט אחד.
+
+```text
+bit: 6
+```
+
+**5.4.** כבי ביט אחד.
+
+```text
+bit: 1
+```
+
+**5.5.** כבי ביט אחד.
+
+```text
+bit: 4
+```
+
+**5.6.** כבי ביט אחד.
+
+```text
+bit: 7
+```
+
+**5.7.** הפכי ביט אחד.
+
+```text
+bit: 0
+```
+
+**5.8.** הפכי ביט אחד.
+
+```text
+bit: 5
+```
+
+**5.9.** הפכי ארבעה ביטים בבת אחת.
+
+```text
+bits: 7..4
+```
+
+**5.10.** קראי ביט אחד לתוך אות של ביט אחד.
+
+```text
+read: v bit 7    into: logic1 b
+```
+
+**5.11.** אותו דבר עם ביט אחר.
+
+```text
+read: v bit 3    into: logic1 b
+```
+
+**5.12.** קראי שדה של 4 ביטים.
+
+```text
+read: v[7:4]     into: logic4 h
+```
+
+**5.13.** אותו דבר עם השדה התחתון.
+
+```text
+read: v[3:0]     into: logic4 l
+```
+
+**5.14.** כתבי ערך לשדה, בלי לשנות את שאר הביטים.
+
+```text
+write: v[3:0] = 0b0101
+```
+
+**5.15.** אותו דבר עם השדה העליון.
+
+```text
+write: v[7:4] = 0b0101
+```
+
+**5.16.** אותו דבר עם שדה של 2 ביטים.
+
+```text
+write: v[7:6] = 0b01
+```
+
+בתרגילים הבאים יש שני אותות:
+
+```c
+logic32 p;
+logic8  q;
+```
+
+**5.17.** כתבי את q לתוך שדה של p.
+
+```text
+write: p[15:8] = q
+```
+
+**5.18.** אותו דבר עם שדה אחר.
+
+```text
+write: p[23:16] = q
+```
+
+**5.19.** קראי שדה של p לתוך q.
+
+```text
+read: p[15:8]    into: q
+```
+
+**5.20.** אותו דבר עם שדה אחר.
+
+```text
+read: p[31:24]   into: q
+```
 
 ---
 
@@ -280,10 +448,6 @@ z.sig = (p.sig >> 4) & 0xFF;                  // z(7:0)=p(11:4) -> z = 0xA8
 - **מונעות התנגשות שמות.** אות לפני flip-flop ואחריו מייצגים אותו דבר לוגי בזמנים שונים, והסיומת מבדילה ביניהם (`cnt_r` לעומת `cnt_q`).
 - **קריאות.** רואים מיד מה עבר דרך רגיסטר ומה צירופי טהור.
 
-### תרגילים 6
-תני שם נכון לכל אות:
-6.1. כניסת שעון. 6.2. כניסת reset. 6.3. יציאת התוצאה של ALU. 6.4. חוט פנימי שמחבר בין יציאת מחבר לכניסת MUX. 6.5. היציאה של DFF שמחזיק מצב של מונה. 6.6. הערך הבא של אותו מונה, לפני ה-DFF. 6.7. משתנה זמני שמחשב סכום 17 ביט באמצע פונקציה. 6.8. יציאה של D-latch. 6.9. כניסת opcode. 6.10. דגל carry שיוצא מהמודול.
-
 ---
 
 ## 7. צירופי מול סדרתי
@@ -293,9 +457,6 @@ z.sig = (p.sig >> 4) & 0xFF;                  // z(7:0)=p(11:4) -> z = 0xA8
 - **סדרתי (sequential):** הפלט תלוי בקלט הנוכחי ובקלטים הקודמים. הזיכרון בנוי מ-DFF שמחובר ללוגיקה צירופית דרך לולאת משוב. המידע זורם בצורה טורית ומופעל על ידי השעון. יש `clk` ו-`rst`.
 
 **[השלמה]** ב-C ההבדל הזה מתבטא כך: מודול צירופי **לא** מכיל משתנה `static`, ומודול סדרתי **כן** מכיל (ראו פרק 10).
-
-### תרגילים 7
-סווגי כצירופי או סדרתי: 7.1 מחבר. 7.2 מונה. 7.3 MUX. 7.4 רגיסטר הזזה. 7.5 מפענח (decoder). 7.6 ALU של מעבדה 1. 7.7 RAM. 7.8 FSM.
 
 ---
 
@@ -410,17 +571,89 @@ void top()      { mid_a(); mid_b(); }
 #### Mixed
 שילוב של כמה סגנונות באותו מודול. **[השלמה]** למשל, top מבני שקורא לתת-מודולים, ומחשב את הדגלים במשוואות dataflow.
 
-### תרגילים 8 (כתיבה חוזרת: אותו מודול בכמה סגנונות)
-8.1. כתבי MUX 2:1 של 8 ביט (`a_i`, `b_i`, `s_i`, `y_o`) בסגנון **dataflow** (בעזרת הרחבת `s` למסכה).
-8.2. אותו MUX ב-**behavioral** עם `if/else`.
-8.3. אותו MUX ב-**behavioral** עם `switch`.
-8.4. אותו MUX עם אופרטור `? :` בשורה אחת.
-8.5. כתבי מפענח 2→4 (`a_i` של 2 ביט, `y_o` של 4 ביט, one-hot) עם `switch`.
-8.6. אותו מפענח בשורה אחת עם הזזה.
-8.7. כתבי מודול `and8` (AND ביטי של שני אותות 8 ביט). אחר כך `or8`, `xor8` ו-`not8` (כניסה אחת). אותה תבנית בדיוק, רק האופרטור משתנה.
-8.8. כתבי `adder8`: כניסות 8 ביט, יציאה `logic9 sum_o`, כך ש-`sum_o` שומר את ה-carry.
-8.9. כתבי top **מבני** בשם `alu_mini` שמקבל `x_i`, `y_i` (8 ביט) ו-`sel_i` (2 ביט). הוא קורא ל-`and8`, `or8`, `xor8` ו-`adder8` (את התוצאה של adder חותכים ל-8 ביט) ובוחר ביניהם לפי `sel_i`. השתמשי בחוטים `_w`.
-8.10. בתרגיל 8.9, באיזה סדר חייבים לקרוא לפונקציות? מה יקרה אם תבחרי את התוצאה לפני שקראת ל-`adder8`?
+### תרגילי קוד 8: כתיבת מודולים
+בתרגילים 8.1 עד 8.4 כותבים את אותו MUX בארבע דרכים. החתימה זהה בכולם:
+
+```c
+void mux2(const logic8* a_i, const logic8* b_i, const logic1* s_i, logic8* y_o)
+```
+
+**8.1.** כתבי את הגוף בסגנון dataflow, עם הרחבה של s למסכה.
+
+**8.2.** כתבי את הגוף עם if ו-else.
+
+**8.3.** כתבי את הגוף עם switch.
+
+**8.4.** כתבי את הגוף בשורה אחת, עם האופרטור `? :`.
+
+בתרגילים 8.5 ו-8.6 כותבים מפענח. החתימה:
+
+```c
+void dec2to4(const logic2* a_i, logic4* y_o)
+```
+
+**8.5.** כתבי את הגוף עם switch.
+
+**8.6.** כתבי את הגוף בשורה אחת, עם הזזה.
+
+בתרגילים 8.7 עד 8.12 כותבים את אותה תבנית בדיוק, ורק האופרטור משתנה. כתבי פונקציה שלמה לכל אחד.
+
+**8.7.**
+
+```text
+name: and8     out = a AND b
+```
+
+**8.8.**
+
+```text
+name: or8      out = a OR b
+```
+
+**8.9.**
+
+```text
+name: xor8     out = a XOR b
+```
+
+**8.10.**
+
+```text
+name: nand8    out = NOT(a AND b)
+```
+
+**8.11.**
+
+```text
+name: nor8     out = NOT(a OR b)
+```
+
+**8.12.**
+
+```text
+name: not8     out = NOT a    (one input only)
+```
+
+**8.13.** כתבי מחבר ששומר את ה-carry.
+
+```text
+name: adder8   inputs: 8 bit   output: logic9 sum_o
+```
+
+**8.14.** כתבי מחסר באותה צורה.
+
+```text
+name: sub8     inputs: 8 bit   output: logic9 dif_o
+```
+
+**8.15.** כתבי מודול top מבני, שקורא לארבעה מודולים ובוחר ביניהם. השתמשי בחוטים עם הסיומת _w.
+
+```text
+name:    alu_mini
+inputs:  x_i, y_i (8 bit), sel_i (2 bit)
+output:  res_o (8 bit)
+sel_i:   0 = and8, 1 = or8, 2 = xor8, 3 = adder8
+```
 
 ---
 
@@ -446,13 +679,45 @@ void top()      { mid_a(); mid_b(); }
 
 **[השלמה]** ה-tb בקורס הוא cycle-based: כל איטרציה של הלולאה היא מחזור אחד, ובה כל המודולים נקראים פעם אחת לפי הסדר.
 
-### תרגילים 9
-9.1. סדר האותות ב-`tb_signame` הוא `x_i, y_i, sel_i, res_o`. כתבי את `tb_sig` המתאים: `x_i` ו-`y_i` ב-HEX, `sel_i` ב-DEC ו-`res_o` ב-BIN.
-9.2. הוסיפי לאותו tb אות חמישי `cout_o` של ביט אחד ב-BIN. מה עוד חייבים לשנות כדי שזה יעבוד? (רמז: יש שלושה מקומות ועוד קבוע אחד.)
-9.3. כתבי לולאה שעוברת על כל 4 הערכים של `sel_i` עבור `x_i = 0x0F`, `y_i = 0x33` קבועים.
-9.4. כתבי לולאה שמריצה את `x_i` מ-0 עד 15 ואת `y_i` מ-15 עד 0 בו-זמנית.
-9.5. כתבי לולאה שעוברת על **כל** הצירופים של `x_i` ו-`y_i` ב-4 ביטים (256 שורות).
-9.6. מה ההבדל בין cycle-based ל-event-driven? איזה מהם מתאים יותר לבדיקה מהירה של ALU?
+### תרגילי קוד 9: חלקים של Testbench
+**9.1.** כתבי את המערכים tb_signame ו-tb_sig לארבעה אותות.
+
+```text
+x_i     TOP_WIDTH       HEX
+y_i     TOP_WIDTH       HEX
+sel_i   TOP_SEL_WIDTH   DEC
+res_o   TOP_WIDTH       BIN
+```
+
+**9.2.** אותו דבר עם אות חמישי.
+
+```text
+x_i     TOP_WIDTH       HEX
+y_i     TOP_WIDTH       HEX
+sel_i   TOP_SEL_WIDTH   DEC
+res_o   TOP_WIDTH       BIN
+cout_o  BIT             BIN
+```
+
+**9.3.** כתבי לולאה שעוברת על כל ערכי sel_i וקוראת ל-top בכל איטרציה.
+
+```text
+x_i = 0x0F (fixed)    y_i = 0x33 (fixed)    sel_i = 0..3
+```
+
+**9.4.** כתבי לולאה שבה x_i עולה ו-y_i יורד באותו זמן.
+
+```text
+x_i = 0..15    y_i = 15..0
+```
+
+**9.5.** כתבי שתי לולאות מקוננות שעוברות על כל הצירופים.
+
+```text
+x_i = 0..15    y_i = 0..15    (256 lines)
+```
+
+**9.6.** כתבי את בלוק ההעתקה ל-tb_sig ואת הקריאה שכותבת שורה לקובץ, לארבעת האותות של 9.1.
 
 ---
 
@@ -558,19 +823,62 @@ void dff(const logic1* rst_i, const logic1* clk_i, const logic1* d_i,
 
 **[מקור, שקף 50]** דוגמה 1 בשקף היא מעגל עם `DFF2` על `a`/`b` ועל `c`/`d`, שלושה בלוקים צירופיים (`comb1`, `comb2`, `comb3`) ושלושה `DFF1` שמוציאים את `x_o`, `y_o` ו-`z_o`. ה-DFF מופיע שם כמה פעמים, ולכן צריך בדיוק את מנגנון המופעים הזה.
 
-### תרגילים 10 (כתיבה חוזרת)
-10.1. כתבי D-latch של ביט אחד (גרסה 1) מהזיכרון.
-10.2. אותו latch, אבל של 8 ביט (`logic8`).
-10.3. כתבי DFF גרסה 1 של ביט אחד מהזיכרון.
-10.4. אותו DFF של 8 ביט.
-10.5. אותו DFF של 8 ביט עם `en_i` (גרסה 3 בלי `pre`).
-10.6. כתבי רגיסטר 8 ביט שתומך בשני מופעים (ארגומנט `inst`).
-10.7. מה ישתבש אם שוכחים את המילה `static`? מה יקרה ל-`y_q` בכל קריאה?
-10.8. כתבי מונה 4 ביט: `static logic4 cnt_q;`. ב-reset הוא מתאפס, ובכל מחזור עם `clk_i` הוא עולה ב-1. היציאה היא `cnt_o`. השתמשי בחוט `cnt_r` לערך הבא.
-10.9. אותו מונה, אבל סופר למטה.
-10.10. אותו מונה, אבל עם `en_i`.
-10.11. בצנרת של תצורה 1, למה $b_{sig}$ מחושב מ-$a_{prev}$ ולא מ-$a_{sig}$?
-10.12. מה יהיה הסדר הנכון של חישובים ו-sync במחזור אחד של צנרת עם 3 רגיסטרים?
+### תרגילי קוד 10: Latch, DFF ומונים
+בכל תרגיל כותבים פונקציה שלמה.
+
+**10.1.** כתבי D-latch.
+
+```text
+inputs: d_i, en_i    output: y_o    width: 1
+```
+
+**10.2.** אותו latch ברוחב אחר.
+
+```text
+inputs: d_i, en_i    output: y_o    width: 8
+```
+
+**10.3.** כתבי DFF.
+
+```text
+inputs: rst_i, clk_i, d_i    output: y_o    width: 1
+```
+
+**10.4.** אותו DFF ברוחב אחר.
+
+```text
+inputs: rst_i, clk_i, d_i    output: y_o    width: 8
+```
+
+**10.5.** אותו DFF עם enable.
+
+```text
+inputs: rst_i, clk_i, en_i, d_i    output: y_o    width: 8
+```
+
+**10.6.** אותו DFF עם preset.
+
+```text
+inputs: rst_i, pre_i, clk_i, d_i    output: y_o    width: 1
+```
+
+**10.7.** כתבי רגיסטר שתומך בשני מופעים.
+
+```text
+name: reg8    inputs: rst_i, clk_i, d_i (8 bit), inst (uint8_t)    output: y_o (8 bit)
+```
+
+**10.8.** כתבי מונה שעולה ב-1.
+
+```text
+name: counter4    inputs: rst_i, clk_i    output: cnt_o (4 bit)    signals: cnt_q, cnt_r
+```
+
+**10.9.** אותו מונה, שיורד ב-1.
+
+**10.10.** אותו מונה שעולה, עם כניסה נוספת en_i.
+
+**10.11.** אותו מונה שעולה, ברוחב 8 ביט.
 
 ---
 
@@ -613,14 +921,37 @@ void fsm(const logic1* rst_i, const logic1* clk_i, const logic1* c_i, /* ... */ 
 }
 ```
 
-### תרגילים 11
-11.1. סווגי: פלט תלוי במצב ובקלט, ואילו המצב הבא תלוי רק במצב. איזה סוג זה?
-11.2. השלימי את הפלטים בשלד שלמעלה לפי דוגמת Mealy (`x_o = a_i` או `b_i`).
-11.3. כתבי את דוגמת ה-Moore (מונה 0 עד 5 מעגלי) כ-FSM ב-HLM.
-11.4. שני את 11.3 כך שיספור 0 עד 9.
-11.5. שני את 11.3 כך שיספור 0 עד 5 רק כש-`en_i=1`. איזה סוג Moore זה עכשיו (direct או autonomous)?
-11.6. כתבי FSM מסוג Moore שמזהה את הרצף `11` בכניסה `d_i` (הפלט `det_o=1` במצב "ראיתי 11").
-11.7. אותו מזהה כ-Mealy. כמה מצבים צריך עכשיו?
+### תרגילי קוד 11: מכונות מצבים
+**11.1.** השלימי את שורות הפלט בשלד שלמעלה, לפי דוגמת ה-Mealy.
+
+```text
+stateA:  c_i=0 -> x_o = a_i     c_i=1 -> x_o = b_i
+stateB:  c_i=0 -> x_o = b_i     c_i=1 -> x_o = a_i
+```
+
+**11.2.** כתבי מונה מעגלי כ-FSM מסוג Moore, שבו הפלט הוא המצב.
+
+```text
+name: cnt6    states: 0,1,2,3,4,5,0,...    output: state_o (4 bit)
+```
+
+**11.3.** אותו מונה עם טווח אחר.
+
+```text
+states: 0..9
+```
+
+**11.4.** אותו מונה עם טווח אחר.
+
+```text
+states: 0..3
+```
+
+**11.5.** המונה של 11.2, שמתקדם רק כשהכניסה פעילה.
+
+```text
+extra input: en_i
+```
 
 ---
 
@@ -666,11 +997,36 @@ ROM (שקף 67) זהה, בלי `wre_i` ובלי `data_wr_i`, והזיכרון מ
 
 **[השלמה]** הכתובת עוברת דרך רגיסטר (`addr_q`), ולכן הקריאה **סינכרונית**: הנתון של כתובת חדשה מופיע רק אחרי מחזור שעון. בדיקת `addr_i->sig < depth` מגינה מכתיבה מחוץ למערך.
 
-### תרגילים 12
-12.1. שני את ה-RAM לעומק 256 ומילה של 8 ביט. אילו שלוש שורות `#define` משתנות?
-12.2. כתבי ROM של 16 מילים של 8 ביט עם הערכים 0, 1, 4, 9, … (ריבועים, חתוכים ל-8 ביט).
-12.3. למה `MEM` מועבר כארגומנט ולא מוגדר כ-`static` בתוך הפונקציה?
-12.4. ב-tb: כתבי רצף מחזורים שכותב 0xAAAA לכתובת 5, ואחר כך קורא מכתובת 5.
+### תרגילי קוד 12: זיכרון
+**12.1.** כתבי שלוש הגדרות של טיפוסים ל-RAM.
+
+```text
+depth: 256    word: 8 bit
+```
+
+**12.2.** אותו דבר עם גודל אחר.
+
+```text
+depth: 64     word: 32 bit
+```
+
+**12.3.** כתבי מערך ROM קבוע.
+
+```text
+8 words of 8 bit    values: 0, 1, 2, 3, 4, 5, 6, 7
+```
+
+**12.4.** אותו דבר עם ערכים אחרים.
+
+```text
+8 words of 8 bit    values: 0, 2, 4, 6, 8, 10, 12, 14
+```
+
+**12.5.** כתבי מערך RAM ריק.
+
+```text
+1024 words of 16 bit
+```
 
 ---
 
@@ -736,7 +1092,7 @@ ALU גנרי שמקבל שני וקטורים `X` ו-`Y` של n ביט (בריר
 - **V (Overflow):** רק ב-ADD וב-SUB, כשהתוצאה חורגת מהטווח של מספר עם סימן.
   - ADD: חיובי + חיובי = שלילי, או שלילי + שלילי = חיובי.
   - SUB: חיובי − שלילי = שלילי, או שלילי − חיובי = חיובי.
-  - **חובה** לכתוב קודם ידנית משוואה בוליאנית מצומצמת ל-V, לפני המימוש. (תרגיל 13.3 למטה.)
+  - **חובה** לכתוב קודם ידנית משוואה בוליאנית מצומצמת ל-V, לפני המימוש.
 - **Z:** 1 כשהתוצאה 0.
 - **C:** 1 כשיש carry.
 - **N:** 1 כשהתוצאה שלילית.
@@ -794,110 +1150,149 @@ ALU גנרי שמקבל שני וקטורים `X` ו-`Y` של n ביט (בריר
 - [ ] הקוד מתקמפל בלי שגיאות.
 - **ציון:** 10% תיעוד, 90% ניתוח ובדיקה.
 
-### תרגילים 13 (הכנה למעבדה)
-13.1. מה הערך של `opc & ALU_MODULE_MASK` עבור ADD, SHR ו-XNOR? לאיזה מודול הולך כל אחד?
-13.2. מה הם `OPC[2:0]` של SUB, RLA ו-NAND?
-13.3. **(חובה במעבדה)** סמני $x$, $y$ ו-$r$ את ביטי ה-MSB (הסימן) של X, Y והתוצאה. כתבי טבלת אמת ל-V ב-ADD ואז ב-SUB, ומצאי משוואה מצומצמת לכל אחד.
-13.4. ב-n=8, חשבי ידנית: `0x7F + 0x01`. מה ALURES (9 ביט), ומה C, N, Z ו-V?
-13.5. אותו דבר עם `0x80 + 0x80`.
-13.6. אותו דבר עם `0xFF + 0x01`.
-13.7. אותו דבר עם `0x50 − 0x30`.
-13.8. אותו דבר עם `0x30 − 0x50`.
-13.9. אותו דבר עם `0x80 − 0x01`.
-13.10. ב-n=16: SHL עם `X=0x0013`, `Y=0x000C`. מה q, Res ו-Carry? (השווי לשורה המתאימה ב-golden model 1.)
-13.11. ב-n=16: SHR עם `X=0x8001`, `Y=0x0001`. מה q, Res ו-Carry?
-13.12. ב-n=16: RLA עם `X=0x8001`. מה Res ו-Carry?
-13.13. כתבי בעצמך שלד של `logic.c`: רק את מבנה ה-`switch`, עם `case` לכל אחת משמונה הפעולות ושורה אחת בכל אחד. (זה לא חלק "חכם" של העבודה, ולכן מצוין לתרגול כתיבה.)
-13.14. כתבי tb קטן שבודק רק את `logic`: הוא קורא ל-`logic()` ישירות עם 3 זוגות קלט לכל אחת משמונה הפעולות.
+### תרגילי קוד 13: תבניות קטנות למעבדה
+התבניות האלה חוזרות במעבדה. הן כתובות על מודול לדוגמה של 4 ביט, ולא על ה-ALU עצמו. בכל התרגילים:
+
+```c
+const logic4* x_i;
+const logic4* y_i;
+logic5*       res_o;
+```
+
+**13.1.** חשבי סכום לתוך משתנה ביניים, והציבי אותו ביציאה.
+
+```text
+sum_v = x + y    (uint8_t)    ->  res_o
+```
+
+**13.2.** אותו דבר עם חיסור.
+
+```text
+dif_v = x - y    (uint8_t)    ->  res_o
+```
+
+**13.3.** קראי את ביט ה-carry מהתוצאה.
+
+```text
+c_o (logic1) = res_o bit 4
+```
+
+**13.4.** קראי את ביט הסימן מהתוצאה.
+
+```text
+n_o (logic1) = res_o bit 3
+```
+
+**13.5.** חשבי דגל אפס.
+
+```text
+z_o (logic1) = 1 if res_o[3:0] == 0
+```
+
+**13.6.** חלצי את כמות ההזזה מהביטים התחתונים של y.
+
+```text
+q = y_i bits 1..0
+```
+
+**13.7.** כתבי switch על opc_i (logic2) עם ארבעה מקרים.
+
+```text
+0 = x AND y    1 = x OR y    2 = x XOR y    3 = NOT x
+```
+
+**13.8.** אותו switch עם פעולות אחרות.
+
+```text
+0 = x NAND y   1 = x NOR y   2 = x XNOR y   3 = NOT y
+```
+
+**13.9.** חשבי סכום של שני אותות של 32 ביט בלי לאבד את ה-carry.
+
+```text
+x_i, y_i: logic32    sum_v: uint64_t
+```
 
 ---
 
 ## 14. פתרונות
 
 <details>
-<summary>פרק 1</summary>
+<summary>תרגילי קוד 2</summary>
 
-1.1. HLM: כותבים מודל C של החומרה כדי לסמלץ ולאמת אותה, ומשתמשים בו כ-golden model. HLS: כלי שהופך קוד C ל-RTL.
-1.2. א. HLM. ב. HLS. ג. HIL. ד. TLM.
-1.3. כי כשיש הבדל בפלט, מניחים שהמודל הנבדק שגוי. אם ה-golden model לא אמין, אי אפשר לדעת מי טועה.
+```c
+void and2  (const logic1* a_i, const logic1* b_i, logic1* y_o)    // 2.1
+void or2   (const logic1* a_i, const logic1* b_i, logic1* y_o)    // 2.2
+void xor2  (const logic1* a_i, const logic1* b_i, logic1* y_o)    // 2.3
+void not1  (const logic1* a_i, logic1* y_o)                       // 2.4
+void adder8(const logic8* a_i, const logic8* b_i, logic9* sum_o)  // 2.5
+void sub16 (const logic16* a_i, const logic16* b_i, logic17* dif_o)  // 2.6
+
+void mux2(const logic8* a_i, const logic8* b_i,                   // 2.7
+          const logic1* s_i, logic8* y_o)
+
+void mux4(const logic8* a_i, const logic8* b_i,                   // 2.8
+          const logic8* c_i, const logic8* d_i,
+          const logic1* s0_i, const logic1* s1_i, logic8* y_o)
+```
 </details>
 
 <details>
-<summary>פרק 2</summary>
+<summary>תרגילי קוד 4</summary>
 
-2.1. מערך הוא זיכרון, `+` היא יחידה פונקציונלית (מחבר), פונקציה היא מודול, ו-`if` הוא לוגיקת בקרה (MUX).
-2.2. כי ב-C ארגומנט שמועבר לפי ערך הוא העתק. בלי מצביע, הפונקציה לא יכולה לכתוב ערך שהקורא יראה.
-2.3. `void and2(const logic1* a_i, const logic1* b_i, logic1* y_o)`
-2.4. `void or2(const logic1* a_i, const logic1* b_i, logic1* y_o)`
-2.5. `void xor2(const logic1* a_i, const logic1* b_i, logic1* y_o)`
-2.6. `void adder8(const logic8* a_i, const logic8* b_i, logic9* sum_o)`
+```c
+logic1  a; a.sig = 1;              // 4.1
+logic4  b; b.sig = 0b1010;         // 4.2
+logic5  c; c.sig = 0b10110;        // 4.3
+logic8  d; d.sig = 0x3C;           // 4.4
+logic16 e; e.sig = 0xBEEF;         // 4.5
+logic32 f; f.sig = 0x12345678;     // 4.6
+
+// 4.7
+#define MY_TYPE   logic8
+#define MY_WIDTH  8
+#define MY_MASK   0xFF
+// 4.8
+#define MY_TYPE   logic16
+#define MY_WIDTH  16
+#define MY_MASK   0xFFFF
+// 4.9
+#define MY_TYPE   logic32
+#define MY_WIDTH  32
+#define MY_MASK   0xFFFFFFFF
+```
 </details>
 
 <details>
-<summary>פרק 3</summary>
+<summary>תרגילי קוד 5</summary>
 
-3.1 `0x30`. 3.2 `0xFC`. 3.3 `0xCC`. 3.4 `0x0F`. 3.5 `0x3C`. 3.6 `0x1E`. 3.7 `1`. 3.8 `0x00`. 3.9 `1`. 3.10 `0xFF`. 3.11 `2`. 3.12 `0x55`. 3.13 `0xAA`. 3.14 `0x01`. 3.15 `1`.
-3.16. `x ^ x = 0`, `x ^ 0 = x`, `x ^ 0xFF = ~x` (היפוך של כל 8 הביטים).
-3.17. `(x >> 5) & 1`
-3.18. `(x >> 0) & 1` (או `x & 1`), `(x >> 7) & 1`, `(x >> k) & 1`.
+```c
+v.sig |= BIT0;                              // 5.1
+v.sig |= BIT2;                              // 5.2
+v.sig |= BIT6;                              // 5.3
+v.sig &= ~BIT1;                             // 5.4
+v.sig &= ~BIT4;                             // 5.5
+v.sig &= ~BIT7;                             // 5.6
+v.sig ^= BIT0;                              // 5.7
+v.sig ^= BIT5;                              // 5.8
+v.sig ^= 0xF0;                              // 5.9
+b.sig = (v.sig >> 7) & 1;                   // 5.10
+b.sig = (v.sig >> 3) & 1;                   // 5.11
+h.sig = (v.sig >> 4) & 0xF;                 // 5.12
+l.sig = v.sig & 0xF;                        // 5.13
+v.sig = (v.sig & ~0x0F) | 0b0101;           // 5.14
+v.sig = (v.sig & ~0xF0) | (0b0101 << 4);    // 5.15
+v.sig = (v.sig & ~0xC0) | (0b01 << 6);      // 5.16
+
+p.sig = (p.sig & 0xFFFF00FF) | (q.sig << 8);    // 5.17
+p.sig = (p.sig & 0xFF00FFFF) | (q.sig << 16);   // 5.18
+q.sig = (p.sig >> 8) & 0xFF;                    // 5.19
+q.sig = (p.sig >> 24) & 0xFF;                   // 5.20
+```
 </details>
 
 <details>
-<summary>פרק 4</summary>
-
-4.1. `logic1 a; logic4 b; logic16 c; logic32 d;`
-4.2. `a.sig = 1; b.sig = 0b1001; c.sig = 0xBEEF; d.sig = 0x12345678;`
-4.3. `0x1F` נחתך ל-`0xF`, ו-`0x30` נחתך ל-`0x0`.
-4.4. `0xBEEF`.
-4.5. `2` נחתך ל-`0`, ו-`3` נחתך ל-`1` (רק ביט 0 נשמר).
-4.6. כי אין זיכרון ואין שעון. הפלט תלוי רק בקלט הנוכחי, ואין "ערך מלפני השעון".
-4.7. `#define MY_TYPE logic12` ו-`#define MY_MASK 0xFFF`
-4.8. `logic8` עם `0xFF`, `logic16` עם `0xFFFF`, `logic24` עם `0xFFFFFF`.
-</details>
-
-<details>
-<summary>פרק 5</summary>
-
-`v = 0b10110010`
-
-| # | קוד | תוצאה |
-|---|---|---|
-| 5.1 | `v.sig \|= BIT0;` | `0b10110011` |
-| 5.2 | `v.sig \|= BIT2;` | `0b10110110` |
-| 5.3 | `v.sig \|= BIT6;` | `0b11110010` |
-| 5.4 | `v.sig &= ~BIT1;` | `0b10110000` |
-| 5.5 | `v.sig &= ~BIT4;` | `0b10100010` |
-| 5.6 | `v.sig &= ~BIT7;` | `0b00110010` |
-| 5.7 | `v.sig ^= BIT0;` | `0b10110011` |
-| 5.8 | `v.sig ^= BIT5;` | `0b10010010` |
-| 5.9 | `v.sig ^= 0xF0;` | `0b01000010` |
-| 5.10 | `(v.sig >> 7) & 1` | `1` |
-| 5.11 | `(v.sig >> 3) & 1` | `0` |
-| 5.12 | `(v.sig >> 4) & 0xF` | `0b1011` |
-| 5.13 | `(v.sig >> 1) & 0x7` | `0b001` |
-| 5.14 | `v.sig = (v.sig & ~0x0F) \| 0b0101;` | `0b10110101` |
-| 5.15 | `v.sig = (v.sig & ~0x70);` | `0b10000010` |
-| 5.16 | `v.sig = (v.sig & ~0xC0) \| (0b01 << 6);` | `0b01110010` |
-
-5.17. `p.sig = (p.sig & 0xFFFF00FF) | (0xAB << 8);` נותן `0x1234AB78`.
-5.18. `q.sig = (p.sig >> 16) & 0xFF;` נותן `0x34`.
-5.19. `p.sig = (p.sig & 0x00FFFF00) | ((p.sig & 0xFF) << 24) | ((p.sig >> 24) & 0xFF);` נותן `0x78345612`.
-</details>
-
-<details>
-<summary>פרק 6</summary>
-
-6.1 `clk_i`. 6.2 `rst_i`. 6.3 `res_o` (או `alures_o`). 6.4 `sum_w`. 6.5 `cnt_q`. 6.6 `cnt_r`. 6.7 `sum_v`. 6.8 `y_l`. 6.9 `opc_i`. 6.10 `Cflag_o`.
-</details>
-
-<details>
-<summary>פרק 7</summary>
-
-צירופי: 7.1, 7.3, 7.5, 7.6. סדרתי: 7.2, 7.4, 7.7, 7.8.
-</details>
-
-<details>
-<summary>פרק 8</summary>
+<summary>תרגילי קוד 8</summary>
 
 ```c
 // 8.1 dataflow
@@ -908,7 +1303,7 @@ void mux2(const logic8* a_i, const logic8* b_i, const logic1* s_i, logic8* y_o)
   y_o->sig = (a_i->sig & ~s_w.sig) | (b_i->sig & s_w.sig);
 }
 
-// 8.2 behavioral if/else
+// 8.2 if/else
 {
   logic8 y_w;
   if (!s_i->sig) y_w.sig = a_i->sig;
@@ -916,7 +1311,7 @@ void mux2(const logic8* a_i, const logic8* b_i, const logic1* s_i, logic8* y_o)
   y_o->sig = y_w.sig;
 }
 
-// 8.3 behavioral switch
+// 8.3 switch
 {
   logic8 y_w;
   switch (s_i->sig) {
@@ -947,20 +1342,29 @@ void dec2to4(const logic2* a_i, logic4* y_o)
 // 8.6
 y_o->sig = 1 << a_i->sig;
 
-// 8.7
-void and8(const logic8* a_i, const logic8* b_i, logic8* y_o) { y_o->sig = a_i->sig & b_i->sig; }
-void or8 (const logic8* a_i, const logic8* b_i, logic8* y_o) { y_o->sig = a_i->sig | b_i->sig; }
-void xor8(const logic8* a_i, const logic8* b_i, logic8* y_o) { y_o->sig = a_i->sig ^ b_i->sig; }
-void not8(const logic8* a_i, logic8* y_o)                    { y_o->sig = ~a_i->sig; }
+// 8.7 - 8.12
+void and8 (const logic8* a_i, const logic8* b_i, logic8* y_o) { y_o->sig =   a_i->sig & b_i->sig;  }
+void or8  (const logic8* a_i, const logic8* b_i, logic8* y_o) { y_o->sig =   a_i->sig | b_i->sig;  }
+void xor8 (const logic8* a_i, const logic8* b_i, logic8* y_o) { y_o->sig =   a_i->sig ^ b_i->sig;  }
+void nand8(const logic8* a_i, const logic8* b_i, logic8* y_o) { y_o->sig = ~(a_i->sig & b_i->sig); }
+void nor8 (const logic8* a_i, const logic8* b_i, logic8* y_o) { y_o->sig = ~(a_i->sig | b_i->sig); }
+void not8 (const logic8* a_i, logic8* y_o)                    { y_o->sig = ~a_i->sig; }
 
-// 8.8
+// 8.13
 void adder8(const logic8* a_i, const logic8* b_i, logic9* sum_o)
 {
-  uint16_t sum_v = (uint16_t)a_i->sig + (uint16_t)b_i->sig;   // רחב מספיק ל-carry
+  uint16_t sum_v = (uint16_t)a_i->sig + (uint16_t)b_i->sig;
   sum_o->sig = sum_v;
 }
 
-// 8.9
+// 8.14
+void sub8(const logic8* a_i, const logic8* b_i, logic9* dif_o)
+{
+  uint16_t dif_v = (uint16_t)a_i->sig - (uint16_t)b_i->sig;
+  dif_o->sig = dif_v;          // נחתך ל-9 ביט
+}
+
+// 8.15
 void alu_mini(const logic8* x_i, const logic8* y_i, const logic2* sel_i, logic8* res_o)
 {
   logic8 and_w, or_w, xor_w;
@@ -975,59 +1379,74 @@ void alu_mini(const logic8* x_i, const logic8* y_i, const logic2* sel_i, logic8*
     case 0:  res_o->sig = and_w.sig; break;
     case 1:  res_o->sig = or_w.sig;  break;
     case 2:  res_o->sig = xor_w.sig; break;
-    case 3:  res_o->sig = add_w.sig; break;   // נחתך ל-8 ביט אוטומטית
+    case 3:  res_o->sig = add_w.sig; break;
     default: res_o->sig = 0;
   }
 }
 ```
-
-8.10. כל המודולים שמייצרים חוטים חייבים להיקרא לפני ה-`switch` שצורך אותם. אם בוחרים לפני הקריאה ל-`adder8`, אז `add_w` לא מאותחל ומכיל זבל, או ערך ממחזור קודם אם הוא `static`.
 </details>
 
 <details>
-<summary>פרק 9</summary>
+<summary>תרגילי קוד 9</summary>
 
 ```c
 // 9.1
+char* tb_signame[TB_SIG_NUM] = { "x_i", "y_i", "sel_i", "res_o" };
 int64_t tb_sig[TB_SIG_NUM][6] = {
   {0, TOP_WIDTH,     HEX_FORMAT},
   {0, TOP_WIDTH,     HEX_FORMAT},
   {0, TOP_SEL_WIDTH, DEC_FORMAT},
   {0, TOP_WIDTH,     BIN_FORMAT}
 };
-```
 
-9.2. להגדיל את `TB_SIG_NUM` ב-`generic.h` ל-5, להוסיף `"cout_o"` ל-`tb_signame`, להוסיף `{0, BIT, BIN_FORMAT}` ל-`tb_sig`, להוסיף `tb_sig[k++][0] = cout_o.sig;` בהעתקה, ולהעביר את `&cout_o` ל-`top`.
+// 9.2 (וגם TB_SIG_NUM = 5 ב-generic.h)
+char* tb_signame[TB_SIG_NUM] = { "x_i", "y_i", "sel_i", "res_o", "cout_o" };
+int64_t tb_sig[TB_SIG_NUM][6] = {
+  {0, TOP_WIDTH,     HEX_FORMAT},
+  {0, TOP_WIDTH,     HEX_FORMAT},
+  {0, TOP_SEL_WIDTH, DEC_FORMAT},
+  {0, TOP_WIDTH,     BIN_FORMAT},
+  {0, BIT,           BIN_FORMAT}
+};
 
-```c
 // 9.3
-x_i.sig = 0x0F; y_i.sig = 0x33;
+x_i.sig = 0x0F;
+y_i.sig = 0x33;
 for (int s = 0; s < 4; s++) {
   sel_i.sig = s;
   top(&x_i, &y_i, &sel_i, &res_o);
-  /* העתקה ל-tb_sig + sim_circuit_io_list */
 }
 
 // 9.4
 for (int line = 0; line < 16; line++) {
   x_i.sig = line;
   y_i.sig = 15 - line;
-  /* ... */
+  top(&x_i, &y_i, &sel_i, &res_o);
 }
 
 // 9.5
-for (int a = 0; a < 16; a++)
+for (int a = 0; a < 16; a++) {
   for (int b = 0; b < 16; b++) {
-    x_i.sig = a; y_i.sig = b;
-    /* ... */
+    x_i.sig = a;
+    y_i.sig = b;
+    top(&x_i, &y_i, &sel_i, &res_o);
   }
-```
+}
 
-9.6. Cycle-based מעריך רק בגבולות השעון, ולכן הוא מהיר. Event-driven מעריך בכל שינוי, ולכן הוא מדויק אבל איטי. ל-ALU צירופי מתאים cycle-based: כל שורה בטבלת האמת היא מחזור אחד.
+// 9.6
+{
+  int k = 0;
+  tb_sig[k++][0] = x_i.sig;
+  tb_sig[k++][0] = y_i.sig;
+  tb_sig[k++][0] = sel_i.sig;
+  tb_sig[k++][0] = res_o.sig;
+}
+sim_circuit_io_list(tb_sig, TB_SIG_NUM, flist_ptr);
+```
 </details>
 
 <details>
-<summary>פרק 10</summary>
+<summary>תרגילי קוד 10</summary>
 
 ```c
 // 10.1
@@ -1038,7 +1457,7 @@ void dlatch(const logic1* d_i, const logic1* en_i, logic1* y_o)
   y_o->sig = y_l.sig;
 }
 
-// 10.2: אותו דבר עם logic8 בכל מקום (d_i, y_o, y_l)
+// 10.2: אותו דבר, עם logic8 במקום logic1 ב-d_i, ב-y_o וב-y_l.
 
 // 10.3
 void dff(const logic1* rst_i, const logic1* clk_i, const logic1* d_i, logic1* y_o)
@@ -1049,9 +1468,9 @@ void dff(const logic1* rst_i, const logic1* clk_i, const logic1* d_i, logic1* y_
   y_o->sig = y_q.sig;
 }
 
-// 10.4: אותו דבר עם logic8
+// 10.4: אותו דבר עם logic8.
 
-// 10.5
+// 10.5 (גוף הפונקציה)
   static logic8 y_q;
   if (rst_i->sig)       y_q.sig = 0;
   else if (clk_i->sig) {
@@ -1059,7 +1478,14 @@ void dff(const logic1* rst_i, const logic1* clk_i, const logic1* d_i, logic1* y_
   }
   y_o->sig = y_q.sig;
 
-// 10.6
+// 10.6 (גוף הפונקציה)
+  static logic1 y_q;
+  if (rst_i->sig)       y_q.sig = 0;
+  else if (pre_i->sig)  y_q.sig = 1;
+  else if (clk_i->sig)  y_q.sig = d_i->sig;
+  y_o->sig = y_q.sig;
+
+// 10.7
 void reg8(const logic1* rst_i, const logic1* clk_i, const logic8* d_i,
           logic8* y_o, uint8_t inst)
 {
@@ -1068,91 +1494,108 @@ void reg8(const logic1* rst_i, const logic1* clk_i, const logic8* d_i,
   else if (clk_i->sig)  y_q[inst].sig = d_i->sig;
   y_o->sig = y_q[inst].sig;
 }
-```
 
-10.7. בלי `static`, `y_q` נוצר מחדש (ולא מאותחל) בכל קריאה. אין זיכרון, וכשאין שעון הפלט הוא זבל.
-
-```c
 // 10.8
 void counter4(const logic1* rst_i, const logic1* clk_i, logic4* cnt_o)
 {
   static logic4 cnt_q;
   logic4 cnt_r;
 
-  cnt_r.sig = cnt_q.sig + 1;          // 15+1 נחתך ל-0 אוטומטית
+  cnt_r.sig = cnt_q.sig + 1;
   if (rst_i->sig)       cnt_q.sig = 0;
   else if (clk_i->sig)  cnt_q.sig = cnt_r.sig;
 
   cnt_o->sig = cnt_q.sig;
 }
-// 10.9: cnt_r.sig = cnt_q.sig - 1;
-// 10.10: else if (clk_i->sig) { if (en_i->sig) cnt_q.sig = cnt_r.sig; }
-```
 
-10.11. כי בחומרה כל הרגיסטרים מתעדכנים באותו רגע. CL1 צריך לראות את הערך של `a` מ**לפני** השעון. אם היינו קוראים מ-`a_sig`, שכבר עודכן במחזור הזה, הנתון היה "קופץ" שני שלבים בבת אחת.
-10.12. קודם מחשבים את כל הלוגיקה הצירופית מתוך ה-`prev`: $a_{sig}=Input$, $b_{sig}=CL1(a_{prev})$, $Output=CL2(b_{prev})$. רק אחר כך מבצעים sync לכל הרגיסטרים: $a_{prev}=a_{sig}$, $b_{prev}=b_{sig}$.
+// 10.9:  cnt_r.sig = cnt_q.sig - 1;
+// 10.10: else if (clk_i->sig) { if (en_i->sig) cnt_q.sig = cnt_r.sig; }
+// 10.11: אותו קוד כמו 10.8, עם logic8 במקום logic4.
+```
 </details>
 
 <details>
-<summary>פרק 11</summary>
-
-11.1. Mealy, כי הפלט תלוי בקלט.
-11.2. ב-`case STATE_A`: `x_o->sig = c_i->sig ? b_i->sig : a_i->sig;`. ב-`case STATE_B`: `x_o->sig = c_i->sig ? a_i->sig : b_i->sig;`.
+<summary>תרגילי קוד 11</summary>
 
 ```c
-// 11.3
+// 11.1
+case STATE_A: state_r.sig = c_i->sig ? STATE_B : STATE_A;
+              x_o->sig    = c_i->sig ? b_i->sig : a_i->sig;  break;
+case STATE_B: state_r.sig = c_i->sig ? STATE_A : STATE_B;
+              x_o->sig    = c_i->sig ? a_i->sig : b_i->sig;  break;
+
+// 11.2
 void cnt6(const logic1* rst_i, const logic1* clk_i, logic4* state_o)
 {
   static logic4 state_q;
   logic4 state_r;
 
-  state_r.sig = (state_q.sig == 5) ? 0 : state_q.sig + 1;   // NS = g(PS)
+  state_r.sig = (state_q.sig == 5) ? 0 : state_q.sig + 1;
 
   if (rst_i->sig)       state_q.sig = 0;
   else if (clk_i->sig)  state_q.sig = state_r.sig;
 
-  state_o->sig = state_q.sig;                                // output = PS
+  state_o->sig = state_q.sig;
 }
-// 11.4: להחליף 5 ב-9.
-// 11.5: state_r.sig = en_i->sig ? (...) : state_q.sig;  זו Moore direct, כי NS תלוי בקלט.
+
+// 11.3: (state_q.sig == 9)
+// 11.4: (state_q.sig == 3)
+// 11.5: state_r.sig = en_i->sig ? ((state_q.sig == 5) ? 0 : state_q.sig + 1) : state_q.sig;
+```
+</details>
+
+<details>
+<summary>תרגילי קוד 12</summary>
+
+```c
+// 12.1
+#define RAM_ADDR_TYPE  logic8
+#define RAM_DATA_TYPE  logic8
+#define RAM_WORD_TYPE  uint8_t
+
+// 12.2
+#define RAM_ADDR_TYPE  logic6
+#define RAM_DATA_TYPE  logic32
+#define RAM_WORD_TYPE  uint32_t
+
+const uint8_t ROM_A[8] = {0, 1, 2, 3, 4, 5, 6, 7};     // 12.3
+const uint8_t ROM_B[8] = {0, 2, 4, 6, 8, 10, 12, 14};  // 12.4
+uint16_t RAM_A[1024];                                  // 12.5
+```
+</details>
+
+<details>
+<summary>תרגילי קוד 13</summary>
+
+```c
+uint8_t sum_v = x_i->sig + y_i->sig;  res_o->sig = sum_v;   // 13.1
+uint8_t dif_v = x_i->sig - y_i->sig;  res_o->sig = dif_v;   // 13.2 (נחתך ל-5 ביט)
+c_o->sig = (res_o->sig >> 4) & 1;                           // 13.3
+n_o->sig = (res_o->sig >> 3) & 1;                           // 13.4
+z_o->sig = ((res_o->sig & 0xF) == 0);                       // 13.5
+q = y_i->sig & 0x3;                                         // 13.6
+
+// 13.7
+switch (opc_i->sig) {
+  case 0:  res_o->sig = x_i->sig & y_i->sig; break;
+  case 1:  res_o->sig = x_i->sig | y_i->sig; break;
+  case 2:  res_o->sig = x_i->sig ^ y_i->sig; break;
+  case 3:  res_o->sig = ~x_i->sig;           break;
+  default: res_o->sig = 0;
+}
+
+// 13.8
+switch (opc_i->sig) {
+  case 0:  res_o->sig = ~(x_i->sig & y_i->sig); break;
+  case 1:  res_o->sig = ~(x_i->sig | y_i->sig); break;
+  case 2:  res_o->sig = ~(x_i->sig ^ y_i->sig); break;
+  case 3:  res_o->sig = ~y_i->sig;              break;
+  default: res_o->sig = 0;
+}
+
+// 13.9
+uint64_t sum_v = (uint64_t)x_i->sig + (uint64_t)y_i->sig;
 ```
 
-11.6. Moore: שלושה מצבים. S0 ("לא ראיתי 1"), S1 ("ראיתי 1") ו-S2 ("ראיתי 11", ושם `det_o=1`). המעברים: עם `d=1`, S0→S1, S1→S2, S2→S2. עם `d=0`, כל מצב חוזר ל-S0. הפלט הוא `det_o = (state_q == S2)`.
-11.7. Mealy: שני מצבים מספיקים, S0 ו-S1. `det_o = (state_q == S1) && d_i`.
-</details>
-
-<details>
-<summary>פרק 12</summary>
-
-12.1. `RAM_ADDR_TYPE logic8`, `RAM_DATA_TYPE logic8`, `RAM_WORD_TYPE uint8_t`. וגם `depth=256`.
-12.2. `const uint8_t ROM_SQ[16] = {0,1,4,9,16,25,36,49,64,81,100,121,144,169,196,225};` (כל הערכים נכנסים ב-8 ביט).
-12.3. כדי שאותה פונקציה תשמש כמה זיכרונות שונים (מופעים שונים), ושהזיכרון יהיה נגיש מבחוץ, למשל לאתחול מה-tb.
-12.4. מחזור 1: `addr=5`, `data_wr=0xAAAA`, `wre=1`, `clk=1`. מחזור 2: `wre=0`, `addr=5`, `clk=1`. ב-`data_rd_o` מופיע `0xAAAA`. (שימי לב שבמחזור 1 ה-`addr_q` מתעדכן לפני הכתיבה, ולכן הכתיבה הולכת לכתובת 5 כבר באותו מחזור.)
-</details>
-
-<details>
-<summary>פרק 13</summary>
-
-13.1. ADD: `0b01000`, arithmetic. SHR: `0b10000`, shifter. XNOR: `0b11000`, logic.
-13.2. SUB: `001`. RLA: `110`. NAND: `110`.
-13.3. ADD: $V = \bar{x}\,\bar{y}\,r + x\,y\,\bar{r}$. בצורה מצומצמת: $V = \overline{(x \oplus y)} \cdot (x \oplus r)$.
-SUB: $V = \bar{x}\,y\,r + x\,\bar{y}\,\bar{r}$. בצורה מצומצמת: $V = (x \oplus y) \cdot (x \oplus r)$.
-(הנימוק: ב-ADD יש overflow רק כשהסימנים של הכניסות **שווים** וסימן התוצאה שונה מהם. ב-SUB יש overflow רק כשהסימנים **שונים** וסימן התוצאה שונה מ-x.)
-
-| # | ALURES (9 ביט) | C | N | Z | V |
-|---|---|---|---|---|---|
-| 13.4 `0x7F+0x01` | `0x080` | 0 | 1 | 0 | 1 |
-| 13.5 `0x80+0x80` | `0x100` | 1 | 0 | 1* | 1 |
-| 13.6 `0xFF+0x01` | `0x100` | 1 | 0 | 1* | 0 |
-| 13.7 `0x50−0x30` | `0x020` | 0 | 0 | 0 | 0 |
-| 13.8 `0x30−0x50` | `0x1E0` | 1 | 1 | 0 | 0 |
-| 13.9 `0x80−0x01` | `0x07F` | 0 | 0 | 0 | 1 |
-
-\* Z כאן מניח שבודקים n ביטים. זו בדיוק השאלה הפתוחה מסעיף 13.4: צריך לבדוק מול ה-golden model.
-(C ב-SUB לפי ההתנהגות שרואים ב-golden model, כלומר ביט n של החישוב מודולו $2^{n+1}$.)
-
-13.10. $q = 12$. $Res = 0x3000$ (כי `0x13 << 12 = 0x13000`, ונשארים 16 ביטים). $Carry = X(16-12) = X(4) = 1$. ב-golden: `1 0011000000000000`.
-13.11. $q = 1$. $Res = 0x4000$. $Carry = X(0) = 1$.
-13.12. $Res = 0x0002$. $Carry = X(15) = 1$.
-13.13–13.14. אין פתרון מלא, בגלל בדיקת ההעתקות. כדאי לבדוק את עצמך מול שורות ה-logic ב-golden model 1. למשל OR של `0x0009` ו-`0x0016` נותן `0x001F`, ו-NOR של `0x000C` ו-`0x0013` נותן `0xFFE0` עם N=1.
+שימי לב: ב-13.7 וב-13.8, `~` בתוך `logic4` נחתך אוטומטית ל-4 ביט. כשהיציאה רחבה יותר (כמו `res_o` של n+1 ביט במעבדה), צריך מסכה כדי שהביט העליון יישאר 0.
 </details>
