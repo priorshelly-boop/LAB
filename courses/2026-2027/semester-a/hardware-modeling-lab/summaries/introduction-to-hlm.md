@@ -288,7 +288,7 @@ z.sig = 0xFE;    // השמה
 | טיפוס בקורס | בנוי על |
 |---|---|
 | `logic1` עד `logic8` | `uint8_t` |
-| `logic16` | `uint16_t` |
+| `logic9` עד `logic16` | `uint16_t` |
 | `logic17` עד `logic32` | `uint32_t` |
 | `logic33` | `uint64_t` |
 
